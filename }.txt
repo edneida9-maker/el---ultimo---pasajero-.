@@ -1,0 +1,62 @@
+        }
+
+        function revealHint(hintId) {
+            const hintElement = document.getElementById(hintId);
+            // Solo penaliza si la pista no se ha mostrado antes
+            if (hintElement.style.display !== 'block') {
+                hintElement.style.display = 'block';
+                timeLeft = Math.max(0, timeLeft - 120); // Resta 120 segundos (2 minutos)
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    gameOver();
+                }
+            }
+        }
+
+        function checkPass() {
+            const pass = document.getElementById('pass-input').value.trim().toUpperCase();
+            if(pass === "PASAJERO2026") { 
+                nextRoom('room-login', 'room-1');
+                startTimer();
+            } else { document.getElementById('error-login').style.display = 'block'; }
+        }
+
+        function checkRoom1() {
+            if(document.getElementById('input-1').value.trim() === "14") {
+                nextRoom('room-1', 'room-2');
+            } else { document.getElementById('error-1').style.display = 'block'; }
+        }
+
+        function checkRoom2() {
+            const ans = document.getElementById('input-2').value.trim().toLowerCase();
+            if(ans === "marte") {
+                nextRoom('room-2', 'room-3');
+            } else { document.getElementById('error-2').style.display = 'block'; }
+        }
+
+        function checkRoom3() {
+            if(document.getElementById('input-3').value.trim() === "33") {
+                clearInterval(timerInterval);
+                document.getElementById('timer').style.display = 'none';
+                let minLeft = Math.floor((3600 - timeLeft) / 60);
+                let secLeft = (3600 - timeLeft) % 60;
+                document.getElementById('final-score').innerText = `Tiempo de escape: ${minLeft}m ${secLeft}s`;
+                nextRoom('room-3', 'room-win');
+            } else { document.getElementById('error-3').style.display = 'block'; }
+        }
+
+        function gameOver() {
+            document.getElementById('timer').style.display = 'none';
+            const activeRoom = document.querySelector('.room.active');
+            if(activeRoom) activeRoom.classList.remove('active');
+            document.getElementById('room-lose').classList.add('active');
+        }
+
+        function nextRoom(hideId, showId) {
+            document.getElementById(hideId).classList.remove('active');
+            document.getElementById(showId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
